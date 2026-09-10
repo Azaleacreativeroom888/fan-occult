@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふしぎ雑貨店 | オカルト・ポップ研究サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f9f2fb;
+    --bg-soft: #fdf9ff;
+    --card: #ffffff;
+    --purple: #6e4a9e;
+    --purple-deep: #40295f;
+    --pink: #e86fa0;
+    --gold: #d9a53c;
+    --ink: #2e2140;
+    --line: #e3d2ef;
+    --shadow-tag: rgba(110, 74, 158, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wordmark{
+    font-family: "Fredoka", "Zen Maru Gothic", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- background texture ---------- */
+  .stardust{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .stardust span{
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.55;
+    animation: twinkle 3.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stardust span{ animation: none; opacity: 0.4; }
+    .magic-circle{ animation: none !important; }
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--purple-deep);
+  }
+  .logo .charm{ font-size: 1.4rem; }
+  nav{
+    display:flex;
+    gap: clamp(14px, 3vw, 34px);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  nav a{
+    position: relative;
+    padding-bottom: 3px;
+    color: var(--purple-deep);
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    height: 2px;
+    background: var(--pink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s ease;
+  }
+  nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 6vh auto 8vh;
+    padding: 0 6vw;
+    text-align: center;
+  }
+
+  .circle-wrap{
+    position: relative;
+    width: min(320px, 70vw);
+    aspect-ratio: 1;
+    margin: 0 auto 6px;
+  }
+  .magic-circle{
+    position: absolute;
+    inset: 0;
+    animation: spin 90s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .charm-float{
+    position: absolute;
+    font-size: 1.6rem;
+    filter: drop-shadow(0 3px 6px rgba(110,74,158,0.25));
+  }
+  .charm-float.moon{ top: -6px; right: 6%; transform: rotate(-8deg); }
+  .charm-float.candle{ bottom: 2%; left: 0%; transform: rotate(6deg); }
+  .charm-float.eye{ bottom: 14%; right: -4%; transform: rotate(4deg); }
+
+  .hero h1{
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    font-weight: 900;
+    color: var(--purple-deep);
+    margin: 10px 0 6px;
+  }
+  .hero .tagline{
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--pink);
+    margin-bottom: 22px;
+  }
+  .hero p{
+    font-size: 0.98rem;
+    color: var(--ink);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ---------- nav cards (charm tags) ---------- */
+  .shelf{
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto 8vh;
+    padding: 0 6vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 22px;
+  }
+  @media (max-width: 760px){
+    .shelf{ grid-template-columns: 1fr; }
+  }
+
+  .tag{
+    position: relative;
+    background: var(--card);
+    border: 2px dashed var(--purple);
+    border-radius: 18px;
+    padding: 30px 22px 26px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 0 -4px var(--shadow-tag);
+  }
+  .tag:nth-child(1){ transform: rotate(-2deg); }
+  .tag:nth-child(2){ transform: rotate(1.2deg); }
+  .tag:nth-child(3){ transform: rotate(-1deg); }
+  .tag:hover{ transform: translateY(-6px) rotate(0deg); }
+
+  .tag .hole{
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--purple);
+    margin: 0 auto 14px;
+  }
+  .tag .icon{ font-size: 2rem; display:block; margin-bottom: 10px; }
+  .tag h2{
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    color: var(--purple-deep);
+  }
+  .tag p{
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin: 0 0 16px;
+  }
+  .tag .go{
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--pink);
+    padding: 7px 18px;
+    border-radius: 999px;
+  }
+
+  /* ---------- fortune strip ---------- */
+  .fortune{
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto 10vh;
+    padding: 26px 6vw;
+    text-align: center;
+  }
+  .fortune-box{
+    background: linear-gradient(180deg, #fff, var(--bg-soft));
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 26px;
+    position: relative;
+  }
+  .fortune-box::before, .fortune-box::after{
+    content: "✦";
+    color: var(--gold);
+    font-size: 1rem;
+    position: absolute;
+    top: 14px;
+  }
+  .fortune-box::before{ left: 18px; }
+  .fortune-box::after{ right: 18px; }
+  .fortune-label{
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--pink);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .fortune-box p{
+    font-size: 1rem;
+    color: var(--purple-deep);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 6vw 40px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--purple-deep);
+    background: var(--bg-soft);
+  }
+  footer .hub-links{
+    display:flex;
+    justify-content:center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  footer .notice{
+    max-width: 480px;
+    margin: 10px auto 0;
+    color: #7a6a92;
+    line-height: 1.7;
+  }
+  footer .contact-btn{
+    display:inline-block;
+    margin-top: 14px;
+    padding: 8px 20px;
+    border: 1.5px solid var(--purple);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--purple);
+  }
+</style>
+</head>
+<body>
+
+<div class="stardust" id="stardust"></div>
+
+<header>
+  <div class="logo"><span class="charm">🔮</span><span class="wordmark">ふしぎ雑貨店</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="circle-wrap">
+    <svg class="magic-circle" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#6e4a9e" stroke-width="1.4" opacity="0.55"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#d9a53c" stroke-width="1.2" stroke-dasharray="2 6" opacity="0.7"/>
+      <polygon points="100,20 174,146 26,146" fill="none" stroke="#e86fa0" stroke-width="1.3" opacity="0.6"/>
+      <polygon points="100,180 26,54 174,54" fill="none" stroke="#6e4a9e" stroke-width="1.3" opacity="0.5"/>
+      <circle cx="100" cy="100" r="40" fill="none" stroke="#d9a53c" stroke-width="1" opacity="0.5"/>
+      <g fill="#d9a53c">
+        <text x="96" y="16" font-size="10">✦</text>
+        <text x="166" y="60" font-size="10">✦</text>
+        <text x="166" y="150" font-size="10">✦</text>
+        <text x="96" y="192" font-size="10">✦</text>
+        <text x="26" y="150" font-size="10">✦</text>
+        <text x="26" y="60" font-size="10">✦</text>
+      </g>
+    </svg>
+    <span class="charm-float moon">🌙</span>
+    <span class="charm-float candle">🕯️</span>
+    <span class="charm-float eye">🃏</span>
+  </div>
+  <h1 class="wordmark">ふしぎ雑貨店</h1>
+  <p class="tagline">occult, but make it cute.</p>
+  <p>タロット、水晶、都市伝説、妖術書、まじない…。真面目に集めて、ゆるく紹介する、小さなオカルト雑貨店です。怖い話より「へえ、おもしろい」を大切に、ポップに勉強していきます。</p>
+</section>
+
+<section class="shelf">
+  <a class="tag" href="blog.html">
+    <span class="hole"></span>
+    <span class="icon">📓</span>
+    <h2>BLOG</h2>
+    <p>日々のオカルト勉強メモ。<br>日付とひとことだけの、気軽な記録帳。</p>
+    <span class="go">読む</span>
+  </a>
+  <a class="tag" href="gallery.html">
+    <span class="hole"></span>
+    <span class="icon">🎨</span>
+    <h2>GALLERY</h2>
+    <p>タロットや魔女っ子をモチーフにした<br>漫画・イラストの棚。</p>
+    <span class="go">見る</span>
+  </a>
+  <a class="tag" href="about.html">
+    <span class="hole"></span>
+    <span class="icon">⭐</span>
+    <h2>ABOUT</h2>
+    <p>この雑貨店の店主について、<br>ちょっとだけ自己紹介。</p>
+    <span class="go">知る</span>
+  </a>
+</section>
+
+<section class="fortune">
+  <div class="fortune-box">
+    <div class="fortune-label">TODAY'S CHARM</div>
+    <p>「気になったことは、とりあえずメモ。」</p>
+  </div>
+</section>
+
+<footer>
+  <div class="hub-links">
+    <a href="#">Azalea Creative Room</a>
+    <a href="#">Azalea72</a>
+  </div>
+  <a class="contact-btn" href="https://formspree.io/f/maqvpvoz" target="_blank" rel="noopener">お問い合わせ</a>
+  <p class="notice">当サイトのコンテンツ（文章・画像）は、AIの学習データとしての使用を固く禁じます。</p>
+</footer>
+
+<script>
+  // scatter a few soft stardust dots across the background
+  const field = document.getElementById('stardust');
+  const count = 22;
+  for(let i=0;i<count;i++){
+    const dot = document.createElement('span');
+    const size = 2 + Math.random()*3;
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = Math.random()*100+'vw';
+    dot.style.top = Math.random()*100+'vh';
+    dot.style.animationDelay = (Math.random()*3.6)+'s';
+    field.appendChild(dot);
+  }
+</script>
+
+</body>
+</html>
