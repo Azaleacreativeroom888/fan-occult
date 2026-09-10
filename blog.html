@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOG | ふしぎ雑貨店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f9f2fb;
+    --bg-soft: #fdf9ff;
+    --card: #ffffff;
+    --purple: #6e4a9e;
+    --purple-deep: #40295f;
+    --pink: #e86fa0;
+    --gold: #d9a53c;
+    --ink: #2e2140;
+    --line: #e3d2ef;
+    --shadow-tag: rgba(110, 74, 158, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  .wordmark{ font-family: "Fredoka", "Zen Maru Gothic", sans-serif; letter-spacing: 0.02em; }
+
+  .stardust{ position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stardust span{
+    position: absolute; border-radius: 50%; background: var(--gold);
+    opacity: 0.55; animation: twinkle 3.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stardust span{ animation: none; opacity: 0.4; } }
+
+  header{
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 6vw; flex-wrap: wrap; gap: 14px;
+  }
+  .logo{ display:flex; align-items:center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: var(--purple-deep); }
+  .logo .charm{ font-size: 1.4rem; }
+  nav{ display:flex; gap: clamp(14px, 3vw, 34px); font-size: 0.95rem; font-weight: 500; }
+  nav a{ position: relative; padding-bottom: 3px; color: var(--purple-deep); }
+  nav a.current{ color: var(--pink); }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height: 2px;
+    background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease;
+  }
+  nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+  nav a.current::after{ transform: scaleX(1); }
+
+  .page-head{
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 4vh auto 5vh; padding: 0 6vw; text-align: center;
+  }
+  .page-head .kicker{
+    font-size: 0.82rem; letter-spacing: 0.06em; color: var(--pink); font-weight: 700; margin-bottom: 8px;
+  }
+  .page-head h1{ font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--purple-deep); margin: 0 0 10px; font-weight: 900; }
+  .page-head p{ font-size: 0.92rem; margin: 0; }
+
+  /* ---------- feed ---------- */
+  .feed{
+    position: relative; z-index: 1;
+    max-width: 560px; margin: 0 auto 10vh; padding: 0 6vw;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  .entry{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+    position: relative;
+  }
+  .entry::before{
+    content: "✦";
+    position: absolute;
+    top: -9px; left: 20px;
+    background: var(--gold);
+    color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex; align-items:center; justify-content:center;
+  }
+  .entry .date{
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .entry p{
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+
+  .load-more{
+    text-align: center;
+    margin-top: 4px;
+  }
+  .load-more span{
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--purple);
+    border: 1.5px dashed var(--purple);
+    padding: 8px 22px;
+    border-radius: 999px;
+  }
+
+  footer{
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 6vw 40px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--purple-deep);
+    background: var(--bg-soft);
+  }
+  footer .hub-links{
+    display:flex; justify-content:center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  footer .notice{ max-width: 480px; margin: 10px auto 0; color: #7a6a92; line-height: 1.7; }
+  footer .contact-btn{
+    display:inline-block; margin-top: 14px; padding: 8px 20px;
+    border: 1.5px solid var(--purple); border-radius: 999px; font-weight: 700; color: var(--purple);
+  }
+</style>
+</head>
+<body>
+
+<div class="stardust" id="stardust"></div>
+
+<header>
+  <div class="logo"><span class="charm">🔮</span><span class="wordmark">ふしぎ雑貨店</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="blog.html" class="current">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+</header>
+
+<section class="page-head">
+  <div class="kicker">STUDY LOG</div>
+  <h1 class="wordmark">占い部日誌</h1>
+  <p>タロット、都市伝説、まじない…日々のオカルト勉強を、日付とひとことだけでゆるく記録していきます。</p>
+</section>
+
+<section class="feed">
+
+  <article class="entry">
+    <span class="date">2026.09.08</span>
+    <p>大アルカナ22枚、やっと意味をぜんぶ覚えた気がする。「愚者」と「世界」が対になってるの、地味に感動した。</p>
+  </article>
+
+  <article class="entry">
+    <span class="date">2026.09.05</span>
+    <p>口裂け女の元ネタを調べてたら、思ったより地域差があって面白い。地方によって聞くセリフが違うらしい。</p>
+  </article>
+
+  <article class="entry">
+    <span class="date">2026.09.02</span>
+    <p>水晶の浄化方法メモ：月光浴、セージ、音（シンギングボウル）。とりあえず月光浴からやってみる。</p>
+  </article>
+
+  <article class="entry">
+    <span class="date">2026.08.29</span>
+    <p>コックリさんの起源、西洋のテーブルターニングが元だと知って驚いた。日本に来てからの変化が気になる。</p>
+  </article>
+
+  <div class="load-more"><span>もっと読む</span></div>
+
+</section>
+
+<footer>
+  <div class="hub-links">
+    <a href="#">Azalea Creative Room</a>
+    <a href="#">Azalea72</a>
+  </div>
+  <a class="contact-btn" href="https://formspree.io/f/maqvpvoz" target="_blank" rel="noopener">お問い合わせ</a>
+  <p class="notice">当サイトのコンテンツ（文章・画像）は、AIの学習データとしての使用を固く禁じます。</p>
+</footer>
+
+<script>
+  const field = document.getElementById('stardust');
+  const count = 22;
+  for(let i=0;i<count;i++){
+    const dot = document.createElement('span');
+    const size = 2 + Math.random()*3;
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = Math.random()*100+'vw';
+    dot.style.top = Math.random()*100+'vh';
+    dot.style.animationDelay = (Math.random()*3.6)+'s';
+    field.appendChild(dot);
+  }
+</script>
+
+</body>
+</html>
