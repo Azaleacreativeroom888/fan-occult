@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オカルトの辞典 | ふしぎ雑貨店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f9f2fb;
+    --bg-soft: #fdf9ff;
+    --card: #ffffff;
+    --purple: #6e4a9e;
+    --purple-deep: #40295f;
+    --pink: #e86fa0;
+    --gold: #d9a53c;
+    --ink: #2e2140;
+    --line: #e3d2ef;
+    --shadow-tag: rgba(110, 74, 158, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  .wordmark{ font-family: "Fredoka", "Zen Maru Gothic", sans-serif; letter-spacing: 0.02em; }
+
+  .stardust{ position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stardust span{
+    position: absolute; border-radius: 50%; background: var(--gold);
+    opacity: 0.55; animation: twinkle 3.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stardust span{ animation: none; opacity: 0.4; } }
+
+  header{
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 6vw; flex-wrap: wrap; gap: 14px;
+  }
+  .logo{ display:flex; align-items:center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: var(--purple-deep); }
+  .logo .charm{ font-size: 1.4rem; }
+  nav{ display:flex; gap: clamp(14px, 3vw, 34px); font-size: 0.95rem; font-weight: 500; }
+  nav a{ position: relative; padding-bottom: 3px; color: var(--purple-deep); }
+  nav a.current{ color: var(--pink); }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height: 2px;
+    background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease;
+  }
+  nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+  nav a.current::after{ transform: scaleX(1); }
+
+  .page-head{
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 4vh auto 5vh; padding: 0 6vw; text-align: center;
+  }
+  .page-head .kicker{ font-size: 0.82rem; letter-spacing: 0.06em; color: var(--pink); font-weight: 700; margin-bottom: 8px; }
+  .page-head h1{ font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--purple-deep); margin: 0 0 10px; font-weight: 900; }
+  .page-head p{ font-size: 0.92rem; margin: 0; }
+
+  /* ---------- dictionary ---------- */
+  .dictionary{
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto 8vh; padding: 0 6vw;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  .word{
+    position: relative;
+    background: var(--card);
+    border: 2px dashed var(--purple);
+    border-radius: 16px;
+    padding: 18px 22px 18px 26px;
+    box-shadow: 0 8px 0 -4px var(--shadow-tag);
+  }
+  .word:nth-child(odd){ transform: rotate(-0.5deg); }
+  .word:nth-child(even){ transform: rotate(0.5deg); }
+
+  .word dt{
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--purple-deep);
+    margin: 0 0 6px;
+  }
+  .word dt::before{
+    content: "✦";
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-right: 8px;
+  }
+  .word dd{
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ink);
+  }
+
+  .back-wrap{
+    position: relative; z-index: 1;
+    text-align: center; margin-bottom: 10vh;
+  }
+  .back-link{
+    display: inline-block;
+    font-size: 0.85rem; font-weight: 700; color: var(--purple);
+    border: 1.5px dashed var(--purple);
+    border-radius: 999px; padding: 7px 20px;
+  }
+
+  footer{
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 6vw 40px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--purple-deep);
+    background: var(--bg-soft);
+  }
+  footer .hub-links{
+    display:flex; justify-content:center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  footer .notice{ max-width: 480px; margin: 10px auto 0; color: #7a6a92; line-height: 1.7; }
+  footer .contact-btn{
+    display:inline-block; margin-top: 14px; padding: 8px 20px;
+    border: 1.5px solid var(--purple); border-radius: 999px; font-weight: 700; color: var(--purple);
+  }
+</style>
+</head>
+<body>
+
+<div class="stardust" id="stardust"></div>
+
+<header>
+  <div class="logo"><span class="charm">🔮</span><span class="wordmark">ふしぎ雑貨店</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html" class="current">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+</header>
+
+<section class="page-head">
+  <div class="kicker">SPECIAL PAGE</div>
+  <h1 class="wordmark">📖 オカルトの辞典</h1>
+  <p>気になる用語を、あいうえお順にまとめました。</p>
+</section>
+
+<!-- 用語を増やすときは <div class="word"> ブロックをコピーして追加できます -->
+<dl class="dictionary">
+
+  <div class="word">
+    <dt>アカシックレコード</dt>
+    <dd>宇宙が始まってからのすべての出来事や思いが記録されているとされる、目に見えない「宇宙の図書館」。神智学などの考え方から広まった。</dd>
+  </div>
+
+  <div class="word">
+    <dt>生霊（いきりょう）</dt>
+    <dd>生きている人の強い思い（恨みや執着）が体から離れて、相手のもとに現れるとされるもの。『源氏物語』の六条御息所が有名な例。</dd>
+  </div>
+
+  <div class="word">
+    <dt>ウィジャボード</dt>
+    <dd>文字や数字が書かれた板の上に数人で指を置き、動きから霊のメッセージを受け取るとされる道具。19世紀のアメリカで流行した。</dd>
+  </div>
+
+  <div class="word">
+    <dt>ウィッカ</dt>
+    <dd>20世紀のイギリスで広まった、現代の魔女の信仰。自然や季節のめぐりを大切にするのが特徴。</dd>
+  </div>
+
+  <div class="word">
+    <dt>丑の刻参り（うしのこくまいり）</dt>
+    <dd>丑の刻（午前1時〜3時ごろ）に神社の木へ藁人形を打ちつけて、人を呪うとされる日本の作法。ホラーや時代劇でおなじみ。</dd>
+  </div>
+
+  <div class="word">
+    <dt>大アルカナ</dt>
+    <dd>タロット78枚のうち、「愚者」から「世界」までの22枚の絵札。人生の大きなテーマを表すとされる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>オーラ</dt>
+    <dd>人の体のまわりに見えるとされる光や気配。色から、気分や性格を読み取る占いもある。</dd>
+  </div>
+
+  <div class="word">
+    <dt>陰陽師（おんみょうじ）</dt>
+    <dd>平安時代に、占いや暦づくり、お祓いを担当した役人や術者。安倍晴明が特に有名で、今もマンガやゲームで大人気。</dd>
+  </div>
+
+  <div class="word">
+    <dt>神隠し（かみかくし）</dt>
+    <dd>子どもや人が突然いなくなることを、神や天狗のしわざと考えた日本の言い伝え。</dd>
+  </div>
+
+  <div class="word">
+    <dt>逆位置（ぎゃくいち）</dt>
+    <dd>タロットで、カードが逆さまに出た状態。意味が弱まったり、別の一面が出たりすると読まれる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>結界（けっかい）</dt>
+    <dd>ある範囲を聖なる場所として区切り、悪いものが入ってこないようにする仕組み。神社の境内やしめ縄も一種の結界と考えられている。</dd>
+  </div>
+
+  <div class="word">
+    <dt>賢者の石（けんじゃのいし）</dt>
+    <dd>錬金術で、金をつくったり不老不死をもたらしたりすると信じられた伝説の物質。物語やゲームの定番アイテム。</dd>
+  </div>
+
+  <div class="word">
+    <dt>コックリさん</dt>
+    <dd>紙に五十音や鳥居を書き、10円玉に指をのせて質問する日本の占い遊び。西洋のテーブルターニング（テーブル占い）が元になったといわれる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>言霊（ことだま）</dt>
+    <dd>言葉には霊的な力が宿り、口にしたことが現実に影響するという、日本の古い考え方。</dd>
+  </div>
+
+  <div class="word">
+    <dt>五芒星（ごぼうせい）</dt>
+    <dd>星形の図形。西洋では魔除けの印、日本では安倍晴明にちなむ「晴明桔梗印」として知られる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>小アルカナ</dt>
+    <dd>タロット78枚のうち、棒・聖杯・剣・金貨の4種類×14枚、計56枚のカード。日常の出来事や気持ちを表すとされる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>シンクロニシティ</dt>
+    <dd>意味のある偶然の一致。心理学者ユングが提唱した考え方。</dd>
+  </div>
+
+  <div class="word">
+    <dt>水晶玉（すいしょうだま）</dt>
+    <dd>占い師が見つめて、兆しやイメージを読み取るとされる丸い水晶。水晶を見つめる占いは「スクライング」とも呼ばれる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>使い魔（つかいま）</dt>
+    <dd>魔女に仕える、動物の姿をした霊的な相棒。黒猫やカラスのイメージが定番。</dd>
+  </div>
+
+  <div class="word">
+    <dt>都市伝説</dt>
+    <dd>本当にあった話のように語られる、現代の噂話。口裂け女やトイレの花子さんなどが有名。</dd>
+  </div>
+
+  <div class="word">
+    <dt>ドッペルゲンガー</dt>
+    <dd>自分とそっくりな分身を見てしまう現象。「見ると不吉なことが起こる」と言い伝えられることが多い。</dd>
+  </div>
+
+  <div class="word">
+    <dt>ポルターガイスト</dt>
+    <dd>誰も触っていないのに物が動いたり、音が鳴ったりする現象。ドイツ語で「騒がしい霊」という意味。</dd>
+  </div>
+
+  <div class="word">
+    <dt>魔法陣（まほうじん）</dt>
+    <dd>儀式のときに、身を守ったり力を呼び出したりするために描かれる図形。円や星、文字を組み合わせる。</dd>
+  </div>
+
+  <div class="word">
+    <dt>予知夢（よちむ）</dt>
+    <dd>これから起こることを、夢の中で先に見るとされる夢。</dd>
+  </div>
+
+  <div class="word">
+    <dt>ルーン文字</dt>
+    <dd>古代ヨーロッパのゲルマン系の人々が使った文字。占いやお守りにも使われてきた。</dd>
+  </div>
+
+  <div class="word">
+    <dt>錬金術（れんきんじゅつ）</dt>
+    <dd>鉛などの金属から金をつくろうとした、中世ヨーロッパなどの技術と思想。のちの化学のもとになった。</dd>
+  </div>
+
+</dl>
+
+<div class="back-wrap">
+  <a class="back-link" href="gallery.html">← ギャラリーに戻る</a>
+</div>
+
+<footer>
+  <div class="hub-links">
+    <a href="#">Azalea Creative Room</a>
+    <a href="#">Azalea72</a>
+  </div>
+  <a class="contact-btn" href="https://formspree.io/f/maqvpvoz" target="_blank" rel="noopener">お問い合わせ</a>
+  <p class="notice">当サイトのコンテンツ（文章・画像）は、AIの学習データとしての使用を固く禁じます。</p>
+</footer>
+
+<script>
+  const field = document.getElementById('stardust');
+  for(let i=0;i<22;i++){
+    const dot = document.createElement('span');
+    const size = 2 + Math.random()*3;
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = Math.random()*100+'vw';
+    dot.style.top = Math.random()*100+'vh';
+    dot.style.animationDelay = (Math.random()*3.6)+'s';
+    field.appendChild(dot);
+  }
+</script>
+
+</body>
+</html>
