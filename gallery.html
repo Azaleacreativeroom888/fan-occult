@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALLERY | ふしぎ雑貨店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f9f2fb;
+    --bg-soft: #fdf9ff;
+    --card: #ffffff;
+    --purple: #6e4a9e;
+    --purple-deep: #40295f;
+    --pink: #e86fa0;
+    --gold: #d9a53c;
+    --ink: #2e2140;
+    --line: #e3d2ef;
+    --shadow-tag: rgba(110, 74, 158, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  .wordmark{ font-family: "Fredoka", "Zen Maru Gothic", sans-serif; letter-spacing: 0.02em; }
+
+  .stardust{ position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stardust span{
+    position: absolute; border-radius: 50%; background: var(--gold);
+    opacity: 0.55; animation: twinkle 3.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stardust span{ animation: none; opacity: 0.4; } }
+
+  header{
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 6vw; flex-wrap: wrap; gap: 14px;
+  }
+  .logo{ display:flex; align-items:center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: var(--purple-deep); }
+  .logo .charm{ font-size: 1.4rem; }
+  nav{ display:flex; gap: clamp(14px, 3vw, 34px); font-size: 0.95rem; font-weight: 500; }
+  nav a{ position: relative; padding-bottom: 3px; color: var(--purple-deep); }
+  nav a.current{ color: var(--pink); }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height: 2px;
+    background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease;
+  }
+  nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+  nav a.current::after{ transform: scaleX(1); }
+
+  .page-head{
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 4vh auto 4vh; padding: 0 6vw; text-align: center;
+  }
+  .page-head .kicker{ font-size: 0.82rem; letter-spacing: 0.06em; color: var(--pink); font-weight: 700; margin-bottom: 8px; }
+  .page-head h1{ font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--purple-deep); margin: 0 0 10px; font-weight: 900; }
+  .page-head p{ font-size: 0.92rem; margin: 0; }
+
+  /* ---------- report link box ---------- */
+  .report-link{
+    position: relative; z-index: 1;
+    display: block;
+    max-width: 520px;
+    margin: 0 auto 5vh;
+    width: calc(100% - 12vw);
+    background: var(--card);
+    border: 2px dashed var(--purple);
+    border-radius: 18px;
+    padding: 22px 24px;
+    text-align: center;
+    box-shadow: 0 10px 0 -4px var(--shadow-tag);
+    transform: rotate(-1deg);
+    transition: transform 0.2s ease;
+  }
+  .report-link:hover{ transform: translateY(-5px) rotate(0deg); }
+  .report-link .rl-kicker{
+    font-size: 0.76rem; letter-spacing: 0.06em; font-weight: 700; color: var(--pink);
+  }
+  .report-link .rl-title{
+    font-size: 1.25rem; font-weight: 900; color: var(--purple-deep); margin: 2px 0 4px;
+  }
+  .report-link .rl-desc{ font-size: 0.86rem; margin: 0 0 12px; }
+  .report-link .rl-go{
+    display: inline-block; font-size: 0.85rem; font-weight: 700; color: #fff;
+    background: var(--pink); padding: 6px 18px; border-radius: 999px;
+  }
+
+  /* ---------- filter ---------- */
+  .filters{
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin: 0 auto 5vh; padding: 0 6vw;
+  }
+  .filters button{
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--purple);
+    background: transparent;
+    border: 1.5px dashed var(--purple);
+    border-radius: 999px;
+    padding: 7px 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .filters button:hover{ background: #fff; }
+  .filters button.active{
+    background: var(--pink);
+    border: 1.5px solid var(--pink);
+    color: #fff;
+  }
+
+  /* ---------- gallery grid (tarot-card frames) ---------- */
+  .grid{
+    position: relative; z-index: 1;
+    max-width: 1000px; margin: 0 auto 10vh; padding: 0 6vw;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 34px 26px;
+  }
+
+  .piece{
+    cursor: pointer;
+    background: none; border: none; padding: 0;
+    font-family: inherit; color: inherit; text-align: center;
+    transition: transform 0.2s ease;
+  }
+  .piece:nth-child(3n+1){ transform: rotate(-1.6deg); }
+  .piece:nth-child(3n+2){ transform: rotate(1.2deg); }
+  .piece:nth-child(3n){ transform: rotate(-0.6deg); }
+  .piece:hover{ transform: translateY(-6px) rotate(0deg); }
+  .piece.hidden{ display: none; }
+
+  .frame{
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: var(--card);
+    border: 2px solid var(--purple);
+    border-radius: 14px;
+    padding: 9px;
+    box-shadow: 0 10px 0 -4px var(--shadow-tag);
+  }
+  .frame .inner{
+    width: 100%; height: 100%;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem;
+  }
+  .frame img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* placeholder tints */
+  .ph1{ background: linear-gradient(160deg, #f7d9ea, #e3d2f5); }
+  .ph2{ background: linear-gradient(160deg, #e3d2f5, #d6e6fb); }
+  .ph3{ background: linear-gradient(160deg, #fbeccb, #f7d9ea); }
+  .ph4{ background: linear-gradient(160deg, #d6e6fb, #e5f5e0); }
+
+  .badge{
+    position: absolute; top: -10px; right: -8px;
+    font-size: 0.7rem; font-weight: 700; color: #fff;
+    background: var(--purple);
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .badge.manga{ background: var(--pink); }
+
+  .piece .title{
+    margin-top: 14px;
+    font-size: 0.9rem; font-weight: 700; color: var(--purple-deep);
+  }
+  .piece .date{ font-size: 0.76rem; color: #7a6a92; }
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position: fixed; inset: 0; z-index: 20;
+    background: rgba(46, 33, 64, 0.82);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 5vh 6vw;
+    flex-direction: column; gap: 14px;
+  }
+  .lightbox.open{ display: flex; }
+  .lightbox .stage{
+    width: min(420px, 86vw);
+    aspect-ratio: 2 / 3;
+    max-height: 76vh;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 9px;
+  }
+  .lightbox .stage .inner{
+    width: 100%; height: 100%; border-radius: 8px; overflow: hidden;
+    display:flex; align-items:center; justify-content:center; font-size: 4rem;
+  }
+  .lightbox .stage img{ width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .lightbox .cap{ color: #fff; font-weight: 700; font-size: 0.95rem; text-align: center; }
+  .lightbox .close{
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    color: #fff; background: var(--pink); border: none;
+    padding: 8px 22px; border-radius: 999px; cursor: pointer;
+  }
+
+  footer{
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 6vw 40px; text-align: center;
+    font-size: 0.82rem; color: var(--purple-deep); background: var(--bg-soft);
+  }
+  footer .hub-links{
+    display:flex; justify-content:center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  footer .notice{ max-width: 480px; margin: 10px auto 0; color: #7a6a92; line-height: 1.7; }
+  footer .contact-btn{
+    display:inline-block; margin-top: 14px; padding: 8px 20px;
+    border: 1.5px solid var(--purple); border-radius: 999px; font-weight: 700; color: var(--purple);
+  }
+</style>
+</head>
+<body>
+
+<div class="stardust" id="stardust"></div>
+
+<header>
+  <div class="logo"><span class="charm">🔮</span><span class="wordmark">ふしぎ雑貨店</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html" class="current">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+</header>
+
+<section class="page-head">
+  <div class="kicker">ILLUSTRATION &amp; MANGA</div>
+  <h1 class="wordmark">カード棚</h1>
+  <p>タロットや魔女っ子、都市伝説をモチーフにした漫画とイラストを、カードみたいに並べています。クリックで拡大できます。</p>
+</section>
+
+<a class="report-link" href="report1.html">
+  <div class="rl-kicker">SPECIAL PAGE</div>
+  <div class="rl-title">📖 オカルトの辞典</div>
+  <p class="rl-desc">気になる用語をまとめた、ふしぎ雑貨店オリジナルの小さな辞典です。</p>
+  <span class="rl-go">ひらく</span>
+</a>
+
+<div class="filters" id="filters">
+  <button class="active" data-filter="all">すべて</button>
+  <button data-filter="manga">漫画</button>
+  <button data-filter="illust">イラスト</button>
+</div>
+
+<!--
+  画像の差し替え方：
+  .inner の中身（絵文字）を <img src="画像のパス" alt="タイトル"> に変えて、
+  data-src に同じパスを入れてください（拡大表示用）。
+  作品を増やすときは <button class="piece"> ブロックをコピーして追加できます。
+-->
+<section class="grid" id="grid">
+
+  <button class="piece" data-type="illust" data-title="月の魔女" data-emoji="🌙">
+    <div class="frame">
+      <span class="badge">イラスト</span>
+      <div class="inner ph1">🌙</div>
+    </div>
+    <div class="title">月の魔女</div>
+    <div class="date">2026.09</div>
+  </button>
+
+  <button class="piece" data-type="manga" data-title="水晶玉の占い師（4コマ）" data-emoji="🔮">
+    <div class="frame">
+      <span class="badge manga">漫画</span>
+      <div class="inner ph2">🔮</div>
+    </div>
+    <div class="title">水晶玉の占い師（4コマ）</div>
+    <div class="date">2026.09</div>
+  </button>
+
+  <button class="piece" data-type="illust" data-title="愚者のカード" data-emoji="🃏">
+    <div class="frame">
+      <span class="badge">イラスト</span>
+      <div class="inner ph3">🃏</div>
+    </div>
+    <div class="title">愚者のカード</div>
+    <div class="date">2026.08</div>
+  </button>
+
+  <button class="piece" data-type="manga" data-title="口裂け女は今日も元気" data-emoji="💋">
+    <div class="frame">
+      <span class="badge manga">漫画</span>
+      <div class="inner ph4">💋</div>
+    </div>
+    <div class="title">口裂け女は今日も元気</div>
+    <div class="date">2026.08</div>
+  </button>
+
+  <button class="piece" data-type="illust" data-title="コックリさん、ひとやすみ" data-emoji="🕯️">
+    <div class="frame">
+      <span class="badge">イラスト</span>
+      <div class="inner ph2">🕯️</div>
+    </div>
+    <div class="title">コックリさん、ひとやすみ</div>
+    <div class="date">2026.08</div>
+  </button>
+
+  <button class="piece" data-type="illust" data-title="星読みの少女" data-emoji="⭐">
+    <div class="frame">
+      <span class="badge">イラスト</span>
+      <div class="inner ph1">⭐</div>
+    </div>
+    <div class="title">星読みの少女</div>
+    <div class="date">2026.07</div>
+  </button>
+
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品の拡大表示">
+  <div class="stage"><div class="inner" id="lbInner"></div></div>
+  <div class="cap" id="lbCap"></div>
+  <button class="close" id="lbClose">とじる</button>
+</div>
+
+<footer>
+  <div class="hub-links">
+    <a href="#">Azalea Creative Room</a>
+    <a href="#">Azalea72</a>
+  </div>
+  <a class="contact-btn" href="https://formspree.io/f/maqvpvoz" target="_blank" rel="noopener">お問い合わせ</a>
+  <p class="notice">当サイトのコンテンツ（文章・画像）は、AIの学習データとしての使用を固く禁じます。</p>
+</footer>
+
+<script>
+  // stardust
+  const field = document.getElementById('stardust');
+  for(let i=0;i<22;i++){
+    const dot = document.createElement('span');
+    const size = 2 + Math.random()*3;
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = Math.random()*100+'vw';
+    dot.style.top = Math.random()*100+'vh';
+    dot.style.animationDelay = (Math.random()*3.6)+'s';
+    field.appendChild(dot);
+  }
+
+  // filter
+  const pieces = document.querySelectorAll('.piece');
+  document.querySelectorAll('#filters button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      pieces.forEach(p=>{
+        p.classList.toggle('hidden', f !== 'all' && p.dataset.type !== f);
+      });
+    });
+  });
+
+  // lightbox
+  const lb = document.getElementById('lightbox');
+  const lbInner = document.getElementById('lbInner');
+  const lbCap = document.getElementById('lbCap');
+
+  pieces.forEach(p=>{
+    p.addEventListener('click', ()=>{
+      const inner = p.querySelector('.inner');
+      const img = inner.querySelector('img');
+      lbInner.className = 'inner ' + (inner.className.match(/ph\d/) || [''])[0];
+      if(img){
+        const big = document.createElement('img');
+        big.src = p.dataset.src || img.src;
+        big.alt = p.dataset.title;
+        lbInner.replaceChildren(big);
+      }else{
+        lbInner.textContent = p.dataset.emoji || '✦';
+      }
+      lbCap.textContent = p.dataset.title;
+      lb.classList.add('open');
+    });
+  });
+
+  function closeLb(){ lb.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', e=>{ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLb(); });
+</script>
+
+</body>
+</html>
