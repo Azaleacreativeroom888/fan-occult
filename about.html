@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABOUT | ふしぎ雑貨店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f9f2fb;
+    --bg-soft: #fdf9ff;
+    --card: #ffffff;
+    --purple: #6e4a9e;
+    --purple-deep: #40295f;
+    --pink: #e86fa0;
+    --gold: #d9a53c;
+    --ink: #2e2140;
+    --line: #e3d2ef;
+    --shadow-tag: rgba(110, 74, 158, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  .wordmark{ font-family: "Fredoka", "Zen Maru Gothic", sans-serif; letter-spacing: 0.02em; }
+
+  .stardust{ position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stardust span{
+    position: absolute; border-radius: 50%; background: var(--gold);
+    opacity: 0.55; animation: twinkle 3.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stardust span{ animation: none; opacity: 0.4; } }
+
+  header{
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 6vw; flex-wrap: wrap; gap: 14px;
+  }
+  .logo{ display:flex; align-items:center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: var(--purple-deep); }
+  .logo .charm{ font-size: 1.4rem; }
+  nav{ display:flex; gap: clamp(14px, 3vw, 34px); font-size: 0.95rem; font-weight: 500; }
+  nav a{ position: relative; padding-bottom: 3px; color: var(--purple-deep); }
+  nav a.current{ color: var(--pink); }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height: 2px;
+    background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease;
+  }
+  nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+  nav a.current::after{ transform: scaleX(1); }
+
+  .page-head{
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 4vh auto 5vh; padding: 0 6vw; text-align: center;
+  }
+  .page-head .kicker{ font-size: 0.82rem; letter-spacing: 0.06em; color: var(--pink); font-weight: 700; margin-bottom: 8px; }
+  .page-head h1{ font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--purple-deep); margin: 0 0 10px; font-weight: 900; }
+  .page-head p{ font-size: 0.92rem; margin: 0; }
+
+  main{
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto; padding: 0 6vw 10vh;
+  }
+
+  /* ---------- shopkeeper profile ---------- */
+  .keeper{
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 30px;
+    align-items: center;
+    background: var(--card);
+    border: 2px dashed var(--purple);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 0 -4px var(--shadow-tag);
+    margin-bottom: 8vh;
+  }
+  @media (max-width: 640px){
+    .keeper{ grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  }
+  .portrait{
+    width: 150px;
+    aspect-ratio: 2 / 3;
+    border: 2px solid var(--purple);
+    border-radius: 14px;
+    padding: 8px;
+    background: var(--card);
+    transform: rotate(-2deg);
+  }
+  .portrait .inner{
+    width: 100%; height: 100%;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(160deg, #f7d9ea, #e3d2f5);
+  }
+  .portrait img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .keeper .role{ font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--pink); }
+  .keeper h2{ font-size: 1.4rem; font-weight: 900; color: var(--purple-deep); margin: 0 0 10px; }
+  .keeper p{ margin: 0 0 12px; font-size: 0.94rem; }
+
+  .menu-list{
+    list-style: none; margin: 14px 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  @media (max-width: 640px){ .menu-list{ justify-content: center; } }
+  .menu-list li{
+    font-size: 0.8rem; font-weight: 700; color: var(--purple);
+    border: 1.5px dashed var(--purple);
+    border-radius: 999px; padding: 3px 14px;
+  }
+
+  /* ---------- section labels ---------- */
+  .section-label{
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--pink);
+    margin: 0 0 18px;
+  }
+  .section-label::after{
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* ---------- link cards ---------- */
+  .link-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px 18px;
+    margin-bottom: 7vh;
+  }
+  .link-card{
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card);
+    border: 2px dashed var(--purple);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 0 -4px var(--shadow-tag);
+    transition: transform 0.2s ease;
+  }
+  .link-card:nth-child(odd){ transform: rotate(-0.8deg); }
+  .link-card:nth-child(even){ transform: rotate(0.8deg); }
+  .link-card:hover{ transform: translateY(-5px) rotate(0deg); }
+  .link-icon{
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+  }
+  .link-text{ flex: 1; min-width: 0; line-height: 1.5; }
+  .link-name{ display: block; font-size: 0.92rem; font-weight: 700; color: var(--purple-deep); }
+  .link-desc{ display: block; font-size: 0.76rem; color: #7a6a92; }
+  .link-arrow{ color: var(--pink); font-weight: 700; font-size: 1.2rem; }
+
+  /* ---------- contact form ---------- */
+  .form-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 28px;
+    margin-bottom: 6vh;
+  }
+  .form-intro{ font-size: 0.9rem; margin: 0 0 22px; }
+  .form-group{ margin-bottom: 18px; }
+  .form-label{
+    display: block; font-size: 0.82rem; font-weight: 700;
+    color: var(--purple-deep); margin-bottom: 6px;
+  }
+  .required{ color: var(--pink); font-style: normal; }
+  .form-input, .form-textarea{
+    width: 100%;
+    font-family: inherit; font-size: 0.95rem; color: var(--ink);
+    background: var(--bg-soft);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input::placeholder, .form-textarea::placeholder{ color: #b9a9cc; }
+  .form-input:focus, .form-textarea:focus{
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(110, 74, 158, 0.12);
+  }
+  .form-textarea{ resize: vertical; min-height: 140px; }
+  .field-error{ display: block; font-size: 0.76rem; color: #c24467; margin-top: 4px; }
+  .form-submit{
+    font-family: inherit; font-size: 0.92rem; font-weight: 700;
+    color: #fff; background: var(--pink);
+    border: none; border-radius: 999px;
+    padding: 10px 28px; cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .form-submit:hover{ transform: translateY(-2px); }
+  .form-submit:disabled{ opacity: 0.5; cursor: not-allowed; transform: none; }
+  .form-success{
+    background: #f3ebfa; border: 1.5px dashed var(--purple);
+    border-radius: 14px; padding: 14px 18px; text-align: center;
+    color: var(--purple-deep); font-weight: 700; font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+  .form-error-global{
+    background: #fde8ee; border: 1px solid #f2b8c8;
+    border-radius: 12px; padding: 10px 14px;
+    color: #c24467; font-size: 0.85rem; margin-bottom: 16px;
+  }
+
+  .back-link{
+    display: inline-block;
+    font-size: 0.85rem; font-weight: 700; color: var(--purple);
+    border: 1.5px dashed var(--purple);
+    border-radius: 999px; padding: 7px 20px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 6vw 40px;
+    text-align: center;
+    font-size: 0.82rem; color: var(--purple-deep);
+    background: var(--bg-soft);
+  }
+  footer .hub-links{
+    display:flex; justify-content:center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  footer .notice{ max-width: 640px; margin: 10px auto 0; color: #7a6a92; line-height: 1.8; font-size: 0.76rem; }
+</style>
+</head>
+<body>
+
+<div class="stardust" id="stardust"></div>
+
+<header>
+  <div class="logo"><span class="charm">🔮</span><span class="wordmark">ふしぎ雑貨店</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html" class="current">ABOUT</a>
+  </nav>
+</header>
+
+<section class="page-head">
+  <div class="kicker">ABOUT THE SHOP</div>
+  <h1 class="wordmark">店主のごあいさつ</h1>
+  <p>ふしぎ雑貨店のこと、店主のこと、いろいろな場所へのリンクをまとめました。</p>
+</section>
+
+<main>
+
+  <!-- 画像の差し替え：.inner の中の絵文字を <img src="画像のパス" alt="店主"> に変えてください -->
+  <section class="keeper">
+    <div class="portrait"><div class="inner">🔮</div></div>
+    <div>
+      <div class="role">SHOPKEEPER</div>
+      <h2>店主：Azalea72</h2>
+      <p>はじめまして、ふしぎ雑貨店へようこそ。タロットや都市伝説、まじないなど、ふしぎなものが好きで、集めたり調べたりしています。普段は漫画とイラストを描いています。</p>
+      <p>このお店では、勉強したことを日記に残して、描いた絵や漫画を棚に並べています。怖がらせるよりも「へえ！」を増やしたいので、ゆるーく遊びにきてください。</p>
+      <ul class="menu-list">
+        <li>タロット</li>
+        <li>水晶</li>
+        <li>都市伝説</li>
+        <li>まじない</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="section-label">漫画・イラスト掲載サイト</p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+      <div class="link-icon">📚</div>
+      <div class="link-text">
+        <span class="link-name">ジャンプルーキー</span>
+        <span class="link-desc">オリジナル漫画を掲載中</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+      <div class="link-icon">🎨</div>
+      <div class="link-text">
+        <span class="link-name">Pixiv</span>
+        <span class="link-desc">二次創作はこちらに掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">SNS・その他</p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+      <div class="link-icon">🦋</div>
+      <div class="link-text">
+        <span class="link-name">Bluesky</span>
+        <span class="link-desc">近況・作品のお知らせ</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+      <div class="link-icon">🎬</div>
+      <div class="link-text">
+        <span class="link-name">YouTube（リリポピ）</span>
+        <span class="link-desc">動画チャンネル</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+      <div class="link-icon">🌸</div>
+      <div class="link-text">
+        <span class="link-name">リリポピのホームページ</span>
+        <span class="link-desc">別サイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">Azalea72のホームページ</p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+      <div class="link-icon">📖</div>
+      <div class="link-text">
+        <span class="link-name">書評サイト</span>
+        <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+      <div class="link-icon">🍔</div>
+      <div class="link-text">
+        <span class="link-name">英語サイト（English Site）</span>
+        <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+      <div class="link-icon">☁️</div>
+      <div class="link-text">
+        <span class="link-name">水彩画サイト</span>
+        <span class="link-desc">水彩画掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">お問い合わせフォーム</p>
+
+  <div class="form-card">
+    <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+    <div data-fs-success class="form-success" style="display:none;">
+      <p style="margin:0;">✦ メッセージを送信しました。ありがとうございます！</p>
+    </div>
+
+    <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+    <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="name">お名前</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="お名前（ニックネームでもOK）">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+        <span data-fs-error="email" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+        <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+        <span data-fs-error="message" class="field-error"></span>
+      </div>
+
+      <button class="form-submit" type="submit" data-fs-submit-btn>📮 送信する</button>
+
+    </form>
+  </div>
+
+  <a class="back-link" href="index.html">← トップページに戻る</a>
+
+</main>
+
+<footer>
+  <div class="hub-links">
+    <a href="#">Azalea Creative Room</a>
+    <a href="#">Azalea72</a>
+  </div>
+  <p class="notice">当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+  <p class="notice">Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+</footer>
+
+<script>
+  const field = document.getElementById('stardust');
+  for(let i=0;i<22;i++){
+    const dot = document.createElement('span');
+    const size = 2 + Math.random()*3;
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = Math.random()*100+'vw';
+    dot.style.top = Math.random()*100+'vh';
+    dot.style.animationDelay = (Math.random()*3.6)+'s';
+    field.appendChild(dot);
+  }
+
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
